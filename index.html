@@ -1,1 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fencing Boy</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --accent: #333333;
+    }
+
+    body.dark {
+      --bg: #111111;
+      --text: #f5f5f5;
+      --accent: #dddddd;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    .buttons button {
+      margin-left: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--text);
+      border-radius: 6px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    video {
+      max-width: 900px;
+      width: 90%;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div id="title">Fencing Boy</div>
+  <div class="buttons">
+    <button onclick="toggleLang()">中文 / EN</button>
+    <button onclick="toggleTheme()">🌙 / ☀️</button>
+  </div>
+</header>
+
+<section class="hero">
+  <!-- IMPORTANT: rename your file to fencing-boy.mp4 (no space) -->
+  <video controls autoplay loop muted playsinline>
+    <source src="fencing-boy.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <h1 id="headline">Elegance in Motion</h1>
+  <p id="desc">
+    Watch the moment where precision meets style. A young fencer steps forward,
+    removes his mask, and reveals confidence and charm in a single fluid motion.
+  </p>
+</section>
+
+<footer>
+  © 2026 Fencing Boy Project
+</footer>
+
+<script>
+  let isChinese = false;
+
+  function toggleLang() {
+    isChinese = !isChinese;
+    if (isChinese) {
+      document.getElementById('headline').innerText = '优雅的瞬间';
+      document.getElementById('desc').innerText = '观看精准与风格交汇的瞬间。一位年轻的击剑选手向前走来，摘下面罩，在流畅的动作中展现自信与魅力。';
+      document.getElementById('title').innerText = '击剑少年';
+    } else {
+      document.getElementById('headline').innerText = 'Elegance in Motion';
+      document.getElementById('desc').innerText = 'Watch the moment where precision meets style. A young fencer steps forward, removes his mask, and reveals confidence and charm in a single fluid motion.';
+      document.getElementById('title').innerText = 'Fencing Boy';
+    }
+  }
+
+  function toggleTheme() {
+    document.body.classList.toggle('dark');
+  }
+</script>
+
+</body>
+</html>
 
